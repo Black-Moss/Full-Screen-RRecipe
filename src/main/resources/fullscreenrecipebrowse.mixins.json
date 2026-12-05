@@ -6,7 +6,8 @@
     "IngredientGridLayoutMixin",
     "IngredientListOverlayLayoutMixin",
     "IngredientGridWithNavigationLayoutMixin",
-    "RecipesGuiMixin"
+    "RecipesGuiMixin",
+    "BookmarkOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

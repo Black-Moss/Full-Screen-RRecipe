@@ -5,11 +5,29 @@ import com.blackmoss.fullscreenrecipebrowse.client.screen.FullScreenGuiPropertie
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @JeiPlugin
 public final class JeiRuntimeHolder implements IModPlugin {
+    private static @Nullable IJeiRuntime runtime;
+
+    public static @Nullable IJeiRuntime getRuntime() {
+        return runtime;
+    }
+
+    @Override
+    public void onRuntimeAvailable(@NonNull IJeiRuntime jeiRuntime) {
+        runtime = jeiRuntime;
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        runtime = null;
+    }
+
     @Override
     public @NonNull Identifier getPluginUid() {
         return FullScreenRecipeBrowse.identifier("jei_runtime_holder");
